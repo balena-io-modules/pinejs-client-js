@@ -1045,6 +1045,20 @@ testFilter(
 	`a/E.f(null,'arg1')`,
 );
 
+const readonlyFnArgs = [null, 'arg1'] as const;
+testFilter(
+	{
+		a: {
+			$fn: {
+				$scope: 'E',
+				$method: 'f',
+				$args: readonlyFnArgs,
+			},
+		},
+	},
+	`a/E.f(null,'arg1')`,
+);
+
 testFilter(
 	{
 		$or: {
