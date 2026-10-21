@@ -1230,6 +1230,19 @@ export type PreparedFn<
 	T extends Record<string, ParameterAlias>,
 	U,
 	TResource extends Resource = AnyResource,
+> =
+	// The parameter aliases are only optional when no aliases were declared when preparing
+	Record<string, never> extends T
+		? PreparedFnWithOptionalAliases<T, U, TResource>
+		: (
+				parameterAliases: T,
+				body?: Params<TResource>['body'],
+				passthrough?: Params<TResource>['passthrough'],
+			) => U;
+type PreparedFnWithOptionalAliases<
+	T extends Record<string, ParameterAlias>,
+	U,
+	TResource extends Resource = AnyResource,
 > = (
 	parameterAliases?: T,
 	body?: Params<TResource>['body'],
@@ -1819,7 +1832,7 @@ export abstract class PinejsClientCore<
 	>;
 	public prepare<T extends Record<string, ParameterAlias>>(
 		params: Params,
-	): PreparedFn<T, Promise<PromiseResultTypes | undefined>> {
+	): PreparedFnWithOptionalAliases<T, Promise<PromiseResultTypes | undefined>> {
 		if (!isObject(params)) {
 			throw new Error('Params must be an object.');
 		}
