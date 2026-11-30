@@ -1,4 +1,22 @@
 - commits:
+    - subject: Remove null from the parameter alias types
+      hash: a40fab388bc83f1b45233b13063bf00af9957d71
+      body: |
+        odata-parser's `ParameterAliasOption` only accepts numbers, booleans,
+        quoted text and dates, so a null parameter alias value can never work
+        against pinejs, yet `prepare` accepted `'null'` as an alias type and
+        `ParameterAlias` included `null`. Both now exclude it. This only breaks
+        declarations that list `'null'` (even if they never pass null) and code
+        typed as passing a null alias, which balena-sdk does neither of.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Pagan Gazzard
+      nested: []
+  version: 8.5.62
+  title: ""
+  date: 2026-11-30T17:34:15.006Z
+- commits:
     - subject: Reject null parameter alias values
       hash: 120f94ccce1fccdf10305239781d965a99eef855
       body: |
