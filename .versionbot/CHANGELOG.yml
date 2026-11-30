@@ -1,4 +1,21 @@
 - commits:
+    - subject: Reject array ids
+      hash: 73a267044e66a50e2a1fa94f8279e2e70a620d69
+      body: |
+        Arrays passed the `isObject` checks for `id`, so `id: ['x']` compiled
+        to `a(0='x')`, and `getOrCreate` and `upsert` went on to POST a body of
+        `{ "0": "x" }`. The typings already reject arrays, so this only affects
+        untyped callers. `compile`, `getOrCreate` and `upsert` now throw for an
+        array id before making any requests.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Pagan Gazzard
+      nested: []
+  version: 8.5.64
+  title: ""
+  date: 2026-11-30T17:46:40.972Z
+- commits:
     - subject: Stop clones sharing params objects with the original instance
       hash: df5f790f84699e7524f8f61ca573364d04787741
       body: |
