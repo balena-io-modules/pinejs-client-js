@@ -1,4 +1,23 @@
 - commits:
+    - subject: Stop clones sharing params objects with the original instance
+      hash: df5f790f84699e7524f8f61ca573364d04787741
+      body: |
+        `clone` copied `passthrough`, `passthroughByMethod` and `retry` by
+        reference, so eg `clone.passthrough.x = y` also changed the original
+        client (and vice versa). Shallow copy them instead, including each
+        method's entry of `passthroughByMethod`. Params passed to `clone` still
+        replace the inherited ones rather than being merged, and nested values
+        such as `headers` are intentionally still shared as they may hold things
+        that cannot safely be copied.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Pagan Gazzard
+      nested: []
+  version: 8.5.63
+  title: ""
+  date: 2026-11-30T17:39:54.777Z
+- commits:
     - subject: Remove null from the parameter alias types
       hash: a40fab388bc83f1b45233b13063bf00af9957d71
       body: |
