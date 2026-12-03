@@ -1,4 +1,22 @@
 - commits:
+    - subject: Fix `getOrCreate` being typed as possibly returning `undefined`
+      hash: 90e64112e9a4e464f4780689eebb7dd3deb878b8
+      body: >
+        `getOrCreate` either returns the resource it found or the one it
+        creates,
+
+        but since it is a keyed lookup the result was typed like a `get` by id,
+
+        ie `T | undefined`, forcing callers to add needless null checks.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Pagan Gazzard
+      nested: []
+  version: 8.5.66
+  title: ""
+  date: 2026-12-03T02:27:11.887Z
+- commits:
     - subject: "Accept readonly arrays for `$fn: { $args }`"
       hash: d05566e79f6d7ec0e585e677a3937eba3648f43c
       body: >
