@@ -1,4 +1,22 @@
 - commits:
+    - subject: "Accept readonly arrays for `$fn: { $args }`"
+      hash: d05566e79f6d7ec0e585e677a3937eba3648f43c
+      body: >
+        `$args` was typed as a mutable `Primitive[]`, so passing a readonly
+        array
+
+        (eg one declared `as const`) failed to type check even though the args
+
+        are only ever read.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Pagan Gazzard
+      nested: []
+  version: 8.5.65
+  title: ""
+  date: 2026-12-03T02:09:46.089Z
+- commits:
     - subject: Reject array ids
       hash: 73a267044e66a50e2a1fa94f8279e2e70a620d69
       body: |
