@@ -2185,7 +2185,7 @@ type FilterOperations<T extends Resource['Read']> = {
 	$fn?: {
 		$scope: string;
 		$method: string;
-		$args?: Primitive[];
+		$args?: readonly Primitive[];
 	};
 };
 
