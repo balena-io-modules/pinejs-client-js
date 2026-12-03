@@ -1592,10 +1592,13 @@ export abstract class PinejsClientCore<
 		params: { resource: TResource } & TParams,
 	): Promise<
 		NoInfer<
-			OptionsToResponse<
-				Model[TResource]['Read'],
-				NonNullable<TParams['options']>,
-				TParams['id']
+			// Either the existing resource is found or it gets created, so it's never undefined
+			NonNullable<
+				OptionsToResponse<
+					Model[TResource]['Read'],
+					NonNullable<TParams['options']>,
+					TParams['id']
+				>
 			>
 		>
 	> {
@@ -1663,10 +1666,12 @@ export abstract class PinejsClientCore<
 		} as Omit<TParams, 'body'>);
 
 		if (result != null) {
-			return result as OptionsToResponse<
-				Model[TResource]['Read'],
-				NonNullable<TParams['options']>,
-				TParams['id']
+			return result as NonNullable<
+				OptionsToResponse<
+					Model[TResource]['Read'],
+					NonNullable<TParams['options']>,
+					TParams['id']
+				>
 			>;
 		}
 
@@ -1676,10 +1681,12 @@ export abstract class PinejsClientCore<
 				...resolvedId,
 				...body,
 			},
-		})) as OptionsToResponse<
-			Model[TResource]['Read'],
-			NonNullable<TParams['options']>,
-			TParams['id']
+		})) as NonNullable<
+			OptionsToResponse<
+				Model[TResource]['Read'],
+				NonNullable<TParams['options']>,
+				TParams['id']
+			>
 		>;
 	}
 
