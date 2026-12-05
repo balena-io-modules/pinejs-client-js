@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update dependency lint-staged to v17.6.3
+      hash: 1fc4af11ad8e1720976cdb641f0a5ec8d6b6d24a
+      body: |
+        Update lint-staged from 17.6.2 to 17.6.3
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 8.5.67
+  title: ""
+  date: 2026-12-05T00:11:21.009Z
+- commits:
     - subject: Fix `getOrCreate` being typed as possibly returning `undefined`
       hash: 90e64112e9a4e464f4780689eebb7dd3deb878b8
       body: >
