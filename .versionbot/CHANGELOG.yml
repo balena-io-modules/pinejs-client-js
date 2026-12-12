@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update dependency lint-staged to v17.7.0
+      hash: a89ab202ceb0ce989db65facf804c68ba8175039
+      body: |
+        Update lint-staged from 17.6.3 to 17.7.0
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 8.5.68
+  title: ""
+  date: 2026-12-12T00:11:02.256Z
+- commits:
     - subject: Update dependency lint-staged to v17.6.3
       hash: 1fc4af11ad8e1720976cdb641f0a5ec8d6b6d24a
       body: |
